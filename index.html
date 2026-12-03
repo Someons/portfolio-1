@@ -15,8 +15,6 @@
 .dashboard-data li{display:grid;grid-template-columns:minmax(65px,1fr) 1.4fr auto;align-items:center;gap:8px;margin-top:8px;font-size:14px}
 .route-mark{height:8px;border-radius:9px;background:#d5e7af;transform-origin:left}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}
-.shop-card{display:grid;grid-template-columns:minmax(85px,1fr) minmax(130px,1.45fr);align-items:center;gap:16px;background:#193e2b;color:white;border-radius:12px;padding:14px;margin:12px 0;min-height:155px}
-.shop-card h4{font-size:20px;line-height:1.18;margin:5px 0}.shop-card p{font-size:15px;margin:0 0 5px}.shop-footer{align-items:center;justify-content:space-between}.shop-footer span{font-size:14px}
 .shop-art{height:110px;background:#d5e7af;color:#193e2b;border-radius:8px;display:grid;place-items:center;position:relative}
 .shop-art span{display:block;position:relative;width:44px;height:42px;border:5px solid currentColor;border-bottom:0;border-radius:24px 24px 0 0}
 .shop-art span::before,.shop-art span::after{content:'';position:absolute;top:20px;width:11px;height:22px;background:currentColor;border-radius:5px}.shop-art span::before{left:-8px}.shop-art span::after{right:-8px}
@@ -38,18 +36,28 @@
   .nav-toggle[aria-expanded="true"] .nav-icon::before,.nav-toggle[aria-expanded="true"] .nav-icon::after{content:"";position:absolute;top:6px;left:0;width:14px;height:2px;background:currentColor;transform:rotate(45deg)}
   .nav-toggle[aria-expanded="true"] .nav-icon::after{transform:rotate(-45deg)}
 }
-.shop-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;margin-top:12px;background:#193e2b}
-.shop-stage video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.shop-overlay{position:absolute;inset:auto 8px 48px;overflow:hidden;border-radius:8px;pointer-events:none}
-.shop-overlay .shop-card{margin:0;min-height:0;padding:8px;gap:10px;grid-template-columns:42px minmax(0,1fr);border-radius:8px;background:#193e2bf2}
-.shop-overlay .shop-art{height:42px;overflow:hidden}
-.shop-overlay .shop-art span{transform:scale(.55)}
-.shop-overlay .shop-card h4{font-size:clamp(14px,2vw,18px);margin:0 0 2px}
-.shop-overlay .shop-card small{display:none}
-.shop-overlay .shop-card p{font-size:13px;margin:0;line-height:1.2}
-.shop-overlay .shop-card strong{font-size:14px}
-.shop-footer{margin-top:10px}
-@media(max-width:420px){.shop-stage video{aspect-ratio:4/3}.shop-overlay .shop-card p{display:none}}
+.shop-demo{padding:12px}
+.shop-player{overflow:hidden;border-radius:12px;background:#193e2b;color:white;min-width:0}
+.shop-stage{position:relative;isolation:isolate;overflow:hidden;background:#193e2b}
+.shop-stage video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.shop-overlay{position:absolute;inset:auto auto 10px 10px;max-width:calc(100% - 20px);pointer-events:none}
+.shop-player:not(.shop-enhanced) .shop-overlay{display:none}
+.shop-card{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 8px;background:#10281ff2;color:white;border-radius:8px}
+.shop-card .shop-art{height:34px;overflow:hidden}
+.shop-card .shop-art span{transform:scale(.44)}
+.shop-card h4{font-size:14px;line-height:1.2;margin:0}
+.shop-card strong{font-size:13px;padding-left:3px}
+.shop-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px}
+.shop-controls[hidden]{display:none}
+.shop-controls input{width:100%;min-width:0;margin:0;accent-color:#d5e7af}
+.shop-time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.shop-controls .shop-play{min-height:36px;min-width:63px;padding:5px 8px;background:#d5e7af;color:#193e2b;border-color:#d5e7af}
+.shop-chapters{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.shop-chapters button{flex:1 1 auto;padding:6px 9px;min-height:36px}
+.shop-chapters button small{font:inherit;font-size:12px;margin-inline-end:4px;white-space:nowrap}
+.shop-error{margin:8px 0 0;font-size:14px}
+@media (pointer:coarse){.shop-controls .shop-play,.shop-chapters button{min-height:44px}}
+@media (max-width:420px){.shop-demo{padding:8px}.shop-controls{gap:7px;padding-inline:8px}.shop-overlay{inset:auto auto 6px 6px;max-width:calc(100% - 12px)}}
 </style></head><body><header class="site-header"><span class="logo">RG.</span><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu<span aria-hidden="true" class="nav-icon"></span></button><nav id="main-nav" aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#case-studies">Case studies</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header><main><div class="hero"><div><span class="label">FRONTEND DEVELOPER</span><h1>Raj Gupta</h1><p class="intro">I build responsive interfaces at Media.net. My personal projects explore motion, typography, and everyday tools for keeping track of things.</p><div class="links"><a class="button" href="#work">Explore my work</a><a href="Raj-Gupta-CV.pdf" download>Download CV</a></div></div><div class="art" aria-hidden="true"><i class="tile back"></i><i class="tile mid"></i><span class="tile front">Rg</span></div></div><section id="about" aria-labelledby="about-title"><h2 id="about-title">About me</h2><div style="max-width:65ch"><p>I&rsquo;m Raj, a frontend developer at Media.net. I started out building tracking interfaces at TechnoPurple Tracking, where I worked on making complex workflows easier to follow.</p><p>In my own projects, I like exploring both sides of frontend work. The medication tracker gave me a practical problem to design around, while the card stack animation gave me room to experiment with motion.</p></div></section><section id="work"><h2>Selected work</h2><div class="projects">
 <article class="project"><small>JavaScript application</small><h3>Medication Tracker System</h3><p>Add and edit medication schedules, track medications, and set reminders in one interface.</p><a href="https://codepen.io/purIsLove/full/ByQBwqV" aria-label="Open Medication Tracker System on CodePen">View on CodePen</a></article>
 <article class="project"><small>Interaction study</small><h3>Cards Stack Animation</h3><p>A stack of overlapping cards turns a simple layout into an experiment in motion with HTML, CSS, and JavaScript.</p><a href="https://codepen.io/purIsLove/full/RNGMRPW" aria-label="Open Cards Stack Animation on CodePen">View on CodePen</a></article>
@@ -65,21 +73,29 @@
     <p>Play the sample video to see product cards swipe automatically as the video advances. Use the product buttons to jump to each item.</p>
   </div>
   <div class="sandbox shop-demo">
-    <div class="switches" role="group" aria-label="Select a sample product">
-      <button type="button" data-shop="0" aria-pressed="true">Headphones</button>
-      <button type="button" data-shop="1" aria-pressed="false">Desk lamp</button>
-      <button type="button" data-shop="2" aria-pressed="false">Travel mug</button>
-    </div>
-    <div class="shop-stage">
-      <video id="shop-video" src="shoppable-preview.mp4" poster="shoppable-poster.jpg" preload="metadata" playsinline muted loop controls aria-label="Sample shoppable video"></video>
-      <div class="shop-overlay">
-      <div class="shop-card" id="shop-card" aria-live="off">
-      <div class="shop-art" id="shop-art" data-product="0" aria-hidden="true"><span></span></div>
-      <div><small>Sample product</small><h4 id="shop-name">Studio Headphones</h4><p id="shop-summary">Wireless headphones with soft ear cushions.</p><strong id="shop-price">$79</strong></div>
-    </div>
+    <div class="shop-player" id="shop-player">
+      <div class="shop-stage">
+        <video id="shop-video" src="shoppable-preview.mp4" poster="shoppable-poster.jpg" preload="metadata" playsinline muted loop controls aria-label="Sample shoppable video"></video>
+        <div class="shop-overlay">
+          <div class="shop-card" id="shop-card">
+            <div class="shop-art" id="shop-art" data-product="0" aria-hidden="true"><span></span></div>
+            <h4 id="shop-name">Studio Headphones</h4>
+            <strong id="shop-price">$79</strong>
+          </div>
+        </div>
+      </div>
+      <div class="shop-controls" id="shop-controls" hidden>
+        <button class="shop-play" type="button" id="shop-play" aria-controls="shop-video">Play</button>
+        <input id="shop-seek" type="range" min="0" max="12" value="0" step="0.1" aria-label="Video position">
+        <span class="shop-time" id="shop-time">0:00 / 0:12</span>
       </div>
     </div>
-    <div class="switches shop-footer"><button type="button" id="shop-prev">Previous product</button><span id="shop-position">1 of 3</span><button type="button" id="shop-next">Next product</button></div>
+    <div class="shop-chapters" role="group" aria-label="Jump to a product">
+      <button type="button" data-shop="0" aria-pressed="true"><small>0:00</small> Headphones</button>
+      <button type="button" data-shop="1" aria-pressed="false"><small>0:04</small> Desk lamp</button>
+      <button type="button" data-shop="2" aria-pressed="false"><small>0:08</small> Travel mug</button>
+    </div>
+    <p class="shop-error" id="shop-error" role="status" hidden></p>
   </div>
 </article>
 <article class="feature compact"><div><small>TECHNOPURPLE TRACKING · DASHBOARDS</small><h3>Designing around a tracking workflow</h3><p>The dashboards combined maps, reports, charts, and toolbars. A map shows where something happened, a chart makes trends easier to see, and a report gives users the details they can review later.</p><p>I built those views with Tailwind CSS, Chart.js, D3.js, and Highcharts and worked on the API and authentication behind them.</p></div><div class="sandbox dashboard-controls"><div><label for="sample-route">Sample route</label><select id="sample-route"><option value="north">North route</option><option value="south">South route</option></select></div><div class="switches" role="group" aria-label="Dashboard view"><button type="button" data-dashboard-view="stops" aria-pressed="true">Stops</button><button type="button" data-dashboard-view="time" aria-pressed="false">Travel times</button><button type="button" data-dashboard-view="report" aria-pressed="false">Report</button></div><div class="dashboard-result" aria-live="polite"><strong id="dashboard-title"></strong><span id="dashboard-description"></span><ul class="dashboard-data" id="dashboard-data"></ul></div></div>

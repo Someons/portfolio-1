@@ -139,40 +139,74 @@ renderDashboard();
 
 reset();
 const shopProducts = [
-  {name:'Studio Headphones', summary:'Wireless headphones with soft ear cushions.', price:'$79'},
-  {name:'Task Desk Lamp', summary:'Adjustable lighting for a small workspace.', price:'$42'},
-  {name:'Travel Mug', summary:'An insulated mug with a spill-resistant lid.', price:'$24'},
+  {name: 'Studio Headphones', price: '$79'},
+  {name: 'Task Desk Lamp', price: '$42'},
+  {name: 'Travel Mug', price: '$24'},
 ];
 const shopButtons = [...document.querySelectorAll('[data-shop]')];
 const shopVideo = el('shop-video');
+const shopPlay = el('shop-play');
+const shopSeek = el('shop-seek');
+const shopTime = el('shop-time');
 const secondsPerProduct = 4;
 let shopIndex = 0;
-function showProduct(index) {
-  const next = (index + shopProducts.length) % shopProducts.length;
+
+function formatVideoTime(time) {
+  const seconds = Math.floor(time);
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+
+function syncProductWithVideo() {
+  const time = shopVideo.currentTime;
+  const duration = Number.isFinite(shopVideo.duration) ? shopVideo.duration : 12;
+  shopSeek.max = duration;
+  shopSeek.value = time;
+  shopSeek.setAttribute('aria-valuetext', formatVideoTime(time) + ' of ' + formatVideoTime(duration));
+  shopTime.textContent = formatVideoTime(time) + ' / ' + formatVideoTime(duration);
+
+  const next = Math.min(shopProducts.length - 1, Math.floor(time / secondsPerProduct));
   if (next === shopIndex) return;
+  const offset = next === (shopIndex + 1) % shopProducts.length ? 18 : -18;
   shopIndex = next;
   const product = shopProducts[shopIndex];
   el('shop-art').dataset.product = shopIndex;
   el('shop-name').textContent = product.name;
-  el('shop-summary').textContent = product.summary;
   el('shop-price').textContent = product.price;
-  el('shop-position').textContent = (shopIndex + 1) + ' of ' + shopProducts.length;
-  shopButtons.forEach((button, i) => button.setAttribute('aria-pressed', i === shopIndex));
-  animateOnce(el('shop-card'), [{opacity:.3,transform:'translateX(32px)'},{opacity:1,transform:'translateX(0)'}],
-    {duration:230,easing:'ease-out'});
+  shopButtons.forEach((button, index) => button.setAttribute('aria-pressed', index === shopIndex));
+  animateOnce(el('shop-card'), [{opacity: .45, transform: 'translateX(' + offset + 'px)'}, {opacity: 1, transform: 'translateX(0)'}],
+    {duration: 300, easing: 'cubic-bezier(.22,.7,.25,1)'});
 }
-function syncProductWithVideo() {
-  const index = Math.min(shopProducts.length - 1, Math.floor(shopVideo.currentTime / secondsPerProduct));
-  showProduct(index);
-}
-function seekToProduct(index) {
-  const next = (index + shopProducts.length) % shopProducts.length;
-  shopVideo.currentTime = next * secondsPerProduct;
-  showProduct(next);
-}
-shopVideo.addEventListener('timeupdate', syncProductWithVideo);
-shopVideo.addEventListener('seeked', syncProductWithVideo);
-shopButtons.forEach(button => button.addEventListener('click', () => seekToProduct(Number(button.dataset.shop))));
-el('shop-prev').addEventListener('click', () => seekToProduct(shopIndex - 1));
-el('shop-next').addEventListener('click', () => seekToProduct(shopIndex + 1));
 
+function updateShopPlayback() {
+  shopPlay.textContent = shopVideo.paused ? 'Play' : 'Pause';
+}
+
+shopPlay.addEventListener('click', async () => {
+  if (!shopVideo.paused) {
+    shopVideo.pause();
+    return;
+  }
+  try {
+    await shopVideo.play();
+    el('shop-error').hidden = true;
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    el('shop-error').textContent = 'The sample video could not start. Try again.';
+    el('shop-error').hidden = false;
+  }
+});
+shopSeek.addEventListener('input', () => {
+  shopVideo.currentTime = Number(shopSeek.value);
+  syncProductWithVideo();
+});
+shopButtons.forEach(button => button.addEventListener('click', () => {
+  shopVideo.currentTime = Number(button.dataset.shop) * secondsPerProduct;
+  syncProductWithVideo();
+}));
+['loadedmetadata', 'timeupdate', 'seeked'].forEach(event => shopVideo.addEventListener(event, syncProductWithVideo));
+['play', 'pause'].forEach(event => shopVideo.addEventListener(event, updateShopPlayback));
+syncProductWithVideo();
+updateShopPlayback();
+el('shop-controls').hidden = false;
+shopVideo.controls = false;
+el('shop-player').classList.add('shop-enhanced');
