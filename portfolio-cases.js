@@ -144,6 +144,8 @@ const shopProducts = [
   {name:'Travel Mug', summary:'An insulated mug with a spill-resistant lid.', price:'$24'},
 ];
 const shopButtons = [...document.querySelectorAll('[data-shop]')];
+const shopVideo = el('shop-video');
+const secondsPerProduct = 4;
 let shopIndex = 0;
 function showProduct(index) {
   const next = (index + shopProducts.length) % shopProducts.length;
@@ -156,10 +158,21 @@ function showProduct(index) {
   el('shop-price').textContent = product.price;
   el('shop-position').textContent = (shopIndex + 1) + ' of ' + shopProducts.length;
   shopButtons.forEach((button, i) => button.setAttribute('aria-pressed', i === shopIndex));
-  animateOnce(el('shop-card'), [{opacity:.65,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
+  animateOnce(el('shop-card'), [{opacity:.3,transform:'translateX(32px)'},{opacity:1,transform:'translateX(0)'}],
     {duration:230,easing:'ease-out'});
 }
-shopButtons.forEach(button => button.addEventListener('click', () => showProduct(Number(button.dataset.shop))));
-el('shop-prev').addEventListener('click', () => showProduct(shopIndex - 1));
-el('shop-next').addEventListener('click', () => showProduct(shopIndex + 1));
+function syncProductWithVideo() {
+  const index = Math.min(shopProducts.length - 1, Math.floor(shopVideo.currentTime / secondsPerProduct));
+  showProduct(index);
+}
+function seekToProduct(index) {
+  const next = (index + shopProducts.length) % shopProducts.length;
+  shopVideo.currentTime = next * secondsPerProduct;
+  showProduct(next);
+}
+shopVideo.addEventListener('timeupdate', syncProductWithVideo);
+shopVideo.addEventListener('seeked', syncProductWithVideo);
+shopButtons.forEach(button => button.addEventListener('click', () => seekToProduct(Number(button.dataset.shop))));
+el('shop-prev').addEventListener('click', () => seekToProduct(shopIndex - 1));
+el('shop-next').addEventListener('click', () => seekToProduct(shopIndex + 1));
 
